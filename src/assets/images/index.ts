@@ -13,6 +13,12 @@ import gotaViajeraImg from './gotaviajera.webp';
 import gotaValienteImg from './gotavaliente.webp';
 import gotaGenerosaImg from './gotagenerosa.webp';
 
+// Logos institucionales requeridos en portada (WebP optimizados y recortados)
+import logoUniversidad from './LogosRequeridos/LogoUniversidad.webp';
+import logoHospital from './LogosRequeridos/LogoHospital.webp';
+import logoBancoLeche from './LogosRequeridos/LogoBancoLeche.webp';
+import logoPromocionSalud from './LogosRequeridos/logoPS.webp';
+
 export const ALL_GOTITA_IMAGES = [
   gotaPrincipalImg,
   gotaCuriosaImg,
@@ -37,4 +43,9 @@ export {
   gotaViajeraImg,
   gotaValienteImg,
   gotaGenerosaImg,
+  // Logos institucionales
+  logoUniversidad,
+  logoHospital,
+  logoBancoLeche,
+  logoPromocionSalud,
 };

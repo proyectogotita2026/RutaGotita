@@ -13,6 +13,7 @@ import { FRASES_FINALES } from '../../config/metaConfig';
 import { MetaScene } from './MetaScene';
 import { Confetti } from './Confetti';
 import { StationBadges } from './StationBadges';
+import { CreditsView } from './CreditsView';
 
 interface MetaScreenProps {
   onBackToMap: () => void;
@@ -23,6 +24,9 @@ export const MetaScreen: React.FC<MetaScreenProps> = ({ onBackToMap, onRestart }
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [isSkipped, setIsSkipped] = useState<boolean>(false);
   const [showRestartModal, setShowRestartModal] = useState<boolean>(false);
+  const [showCredits, setShowCredits] = useState<boolean>(false);
+  const [creditsCountdown, setCreditsCountdown] = useState<number>(5);
+  const [hasAutoShownCredits, setHasAutoShownCredits] = useState<boolean>(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() =>
     typeof window !== 'undefined' && window.matchMedia
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -80,6 +84,21 @@ export const MetaScreen: React.FC<MetaScreenProps> = ({ onBackToMap, onRestart }
     }
   }, [isSkipped]);
 
+  // Temporizador de 5 segundos tras llegar al hospital para mostrar los créditos
+  useEffect(() => {
+    if (showCredits || showRestartModal || hasAutoShownCredits) return;
+    const timer = window.setTimeout(() => {
+      if (creditsCountdown <= 1) {
+        setCreditsCountdown(0);
+        setShowCredits(true);
+        setHasAutoShownCredits(true);
+      } else {
+        setCreditsCountdown((prev) => prev - 1);
+      }
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [creditsCountdown, showCredits, showRestartModal, hasAutoShownCredits]);
+
   return (
     <div
       onClick={handleTapToSkip}
@@ -95,9 +114,21 @@ export const MetaScreen: React.FC<MetaScreenProps> = ({ onBackToMap, onRestart }
       {/* Confeti celebrado (dispara una vez) */}
       <Confetti active={!prefersReducedMotion} />
 
-      {/* ======================================================== */}
-      {/* 1. HEADER COHESIVO ALINEADO CON EL CONTENIDO             */}
-      {/* ======================================================== */}
+      {showCredits ? (
+        <CreditsView
+          isLowHeight={isLowHeight}
+          onBackToMeta={() => {
+            setShowCredits(false);
+            setHasAutoShownCredits(true);
+          }}
+          onBackToMap={onBackToMap}
+          onRequestRestart={() => setShowRestartModal(true)}
+        />
+      ) : (
+        <>
+          {/* ======================================================== */}
+          {/* 1. HEADER COHESIVO ALINEADO CON EL CONTENIDO             */}
+          {/* ======================================================== */}
       <div
         className={`relative z-30 w-full px-3 sm:px-6 lg:px-10 shrink-0 ${
           isLowHeight ? 'pt-1' : 'pt-1.5 sm:pt-2'
@@ -144,29 +175,52 @@ export const MetaScreen: React.FC<MetaScreenProps> = ({ onBackToMap, onRestart }
             </span>
           </div>
 
-          {/* Botón de Sonido */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSoundEnabled((prev) => !prev);
-            }}
-            className={`rounded-full bg-white/90 border border-white shadow-sm hover:bg-white text-[#6B4FA8] flex items-center justify-center transition-all duration-200 active:scale-95 outline-none focus-visible:ring-3 focus-visible:ring-[#B79CE8] ${
-              isLowHeight
-                ? 'w-8 h-8 min-h-[34px] min-w-[34px]'
-                : 'w-10 h-10 min-h-[40px] min-w-[40px] lg:w-11 lg:h-11'
-            }`}
-            title={soundEnabled ? 'Silenciar sonidos' : 'Activar sonidos'}
-            aria-label={
-              soundEnabled ? 'Silenciar sonidos de celebración' : 'Activar sonidos de celebración'
-            }
-          >
-            {soundEnabled ? (
-              <Volume2 size={isLowHeight ? 17 : 20} className="stroke-[2.2] text-[#6B4FA8]" />
-            ) : (
-              <VolumeX size={isLowHeight ? 17 : 20} className="stroke-[2.2] text-slate-400" />
-            )}
-          </button>
+          {/* Botones derechos: Créditos (cuenta regresiva 10s) + Sonido */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setHasAutoShownCredits(true);
+                setShowCredits(true);
+              }}
+              className={`rounded-full bg-white/95 border border-[#F6A6C9]/60 shadow-sm hover:bg-white text-[#D9609A] flex items-center gap-1 font-fredoka font-bold transition-all duration-200 active:scale-95 cursor-pointer ${
+                isLowHeight ? 'h-8 px-2.5 text-[11px]' : 'h-9 sm:h-10 px-3 text-xs sm:text-sm'
+              }`}
+              title="Ver créditos del proyecto"
+            >
+              <span>Créditos</span>
+              {!hasAutoShownCredits && creditsCountdown > 0 && (
+                <span className="px-1.5 py-0.2 rounded-full bg-[#FFE3F0] text-[#C23D7C] text-[10px] tabular-nums">
+                  {creditsCountdown}s
+                </span>
+              )}
+            </button>
+
+            {/* Botón de Sonido */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setSoundEnabled((prev) => !prev);
+              }}
+              className={`rounded-full bg-white/90 border border-white shadow-sm hover:bg-white text-[#6B4FA8] flex items-center justify-center transition-all duration-200 active:scale-95 outline-none focus-visible:ring-3 focus-visible:ring-[#B79CE8] ${
+                isLowHeight
+                  ? 'w-8 h-8 min-h-[34px] min-w-[34px]'
+                  : 'w-10 h-10 min-h-[40px] min-w-[40px] lg:w-11 lg:h-11'
+              }`}
+              title={soundEnabled ? 'Silenciar sonidos' : 'Activar sonidos'}
+              aria-label={
+                soundEnabled ? 'Silenciar sonidos de celebración' : 'Activar sonidos de celebración'
+              }
+            >
+              {soundEnabled ? (
+                <Volume2 size={isLowHeight ? 17 : 20} className="stroke-[2.2] text-[#6B4FA8]" />
+              ) : (
+                <VolumeX size={isLowHeight ? 17 : 20} className="stroke-[2.2] text-slate-400" />
+              )}
+            </button>
+          </div>
         </header>
       </div>
 
@@ -174,9 +228,10 @@ export const MetaScreen: React.FC<MetaScreenProps> = ({ onBackToMap, onRestart }
       {/* 2. CONTENIDO PRINCIPAL: ADAPTATIVO                       */}
       {/* ======================================================== */}
       {isLandscape ? (
-        /* ======================================================== */
-        /* VISTA HORIZONTAL (MÓVIL LANDSCAPE, TABLET, COMPUTADOR)   */
-        /* ======================================================== */
+        <>
+          {/* ======================================================== */}
+          {/* VISTA HORIZONTAL (MÓVIL LANDSCAPE, TABLET, COMPUTADOR)   */}
+          {/* ======================================================== */}
         <main
           className={`relative z-20 w-full flex-1 min-h-0 flex items-center justify-center px-3 sm:px-6 lg:px-10 overflow-hidden ${
             isLowHeight ? 'py-1 pb-1.5' : 'py-2 sm:py-3'
@@ -320,6 +375,7 @@ export const MetaScreen: React.FC<MetaScreenProps> = ({ onBackToMap, onRestart }
             </div>
           </div>
         </main>
+        </>
       ) : (
         /* ======================================================== */
         /* VISTA VERTICAL / PORTRAIT (MÓVIL VERTICAL O TABLET 100DVH)*/
@@ -417,6 +473,8 @@ export const MetaScreen: React.FC<MetaScreenProps> = ({ onBackToMap, onRestart }
             </button>
           </motion.footer>
         </main>
+      )}
+        </>
       )}
 
       {/* ======================================================== */}

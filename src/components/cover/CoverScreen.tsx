@@ -3,7 +3,15 @@ import { motion } from 'framer-motion';
 import { Play, Maximize2, Minimize2 } from 'lucide-react';
 import { ActionButton } from '../ui/ActionButton';
 import { useFullscreen } from '../../hooks/useFullscreen';
-import { coverBg, mapBg, ALL_GOTITA_IMAGES } from '../../assets/images';
+import {
+  coverBg,
+  mapBg,
+  ALL_GOTITA_IMAGES,
+  logoUniversidad,
+  logoHospital,
+  logoBancoLeche,
+  logoPromocionSalud,
+} from '../../assets/images';
 
 interface CoverScreenProps {
   onStart: () => void;
@@ -68,11 +76,68 @@ export const CoverScreen: React.FC<CoverScreenProps> = ({ onStart }) => {
       <div
         className="relative flex items-center justify-center overflow-hidden"
         style={{
+          containerType: 'size',
           width: 'min(100vw, calc(100dvh * (16 / 9)))',
           height: 'min(100dvh, calc(100vw * (9 / 16)))',
           aspectRatio: '16 / 9',
         }}
       >
+        {/* Franja institucional armónica con los 4 logos requeridos */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          onClick={(e) => e.stopPropagation()}
+          className="absolute top-[1.8%] left-[1.5%] z-20 flex items-center rounded-full bg-white/90 backdrop-blur-md border border-white shadow-[0_6px_22px_-4px_rgba(107,79,168,0.18)] pointer-events-auto"
+          style={{
+            padding: 'clamp(5px, 1.1cqh, 11px) clamp(12px, 2.1cqh, 24px)',
+            gap: 'clamp(8px, 1.7cqh, 20px)',
+          }}
+        >
+          <img
+            src={logoUniversidad}
+            alt="Universidad de Nariño"
+            title="Universidad de Nariño"
+            style={{ height: 'clamp(19px, 5.2cqh, 50px)', width: 'auto' }}
+            className="object-contain select-none"
+          />
+          <span
+            aria-hidden="true"
+            className="w-px bg-slate-300/80 shrink-0"
+            style={{ height: 'clamp(14px, 3.8cqh, 36px)' }}
+          />
+          <img
+            src={logoHospital}
+            alt="Hospital Universitario Departamental de Nariño E.S.E."
+            title="Hospital Universitario Departamental de Nariño E.S.E."
+            style={{ height: 'clamp(21px, 5.6cqh, 54px)', width: 'auto' }}
+            className="object-contain select-none"
+          />
+          <span
+            aria-hidden="true"
+            className="w-px bg-slate-300/80 shrink-0"
+            style={{ height: 'clamp(14px, 3.8cqh, 36px)' }}
+          />
+          <img
+            src={logoBancoLeche}
+            alt="Banco de Leche Humana - Nariño"
+            title="Banco de Leche Humana - Nariño"
+            style={{ height: 'clamp(19px, 5.2cqh, 50px)', width: 'auto' }}
+            className="object-contain select-none"
+          />
+          <span
+            aria-hidden="true"
+            className="w-px bg-slate-300/80 shrink-0"
+            style={{ height: 'clamp(14px, 3.8cqh, 36px)' }}
+          />
+          <img
+            src={logoPromocionSalud}
+            alt="Promoción de la Salud"
+            title="Promoción de la Salud"
+            style={{ height: 'clamp(17px, 4.6cqh, 44px)', width: 'auto' }}
+            className="object-contain select-none"
+          />
+        </motion.div>
         {/* Ilustración de portada */}
         {!imageError ? (
           <img
