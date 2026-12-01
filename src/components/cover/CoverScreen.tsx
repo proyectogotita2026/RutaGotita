@@ -107,6 +107,18 @@ export const CoverScreen: React.FC<CoverScreenProps> = ({ onStart }) => {
             style={{ height: 'clamp(14px, 3.8cqh, 36px)' }}
           />
           <img
+            src={logoPromocionSalud}
+            alt="Promoción de la Salud"
+            title="Promoción de la Salud"
+            style={{ height: 'clamp(17px, 4.6cqh, 44px)', width: 'auto' }}
+            className="object-contain select-none"
+          />
+          <span
+            aria-hidden="true"
+            className="w-px bg-slate-300/80 shrink-0"
+            style={{ height: 'clamp(14px, 3.8cqh, 36px)' }}
+          />
+          <img
             src={logoHospital}
             alt="Hospital Universitario Departamental de Nariño E.S.E."
             title="Hospital Universitario Departamental de Nariño E.S.E."
@@ -123,18 +135,6 @@ export const CoverScreen: React.FC<CoverScreenProps> = ({ onStart }) => {
             alt="Banco de Leche Humana - Nariño"
             title="Banco de Leche Humana - Nariño"
             style={{ height: 'clamp(19px, 5.2cqh, 50px)', width: 'auto' }}
-            className="object-contain select-none"
-          />
-          <span
-            aria-hidden="true"
-            className="w-px bg-slate-300/80 shrink-0"
-            style={{ height: 'clamp(14px, 3.8cqh, 36px)' }}
-          />
-          <img
-            src={logoPromocionSalud}
-            alt="Promoción de la Salud"
-            title="Promoción de la Salud"
-            style={{ height: 'clamp(17px, 4.6cqh, 44px)', width: 'auto' }}
             className="object-contain select-none"
           />
         </motion.div>

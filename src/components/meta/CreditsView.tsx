@@ -282,6 +282,18 @@ export const CreditsView: React.FC<CreditsViewProps> = ({
                       }`}
                     >
                       <img
+                        src={logoPromocionSalud}
+                        alt="Promoción de la Salud"
+                        title="Promoción de la Salud"
+                        className="max-h-full max-w-full w-auto object-contain select-none"
+                      />
+                    </div>
+                    <div
+                      className={`rounded-xl bg-white border border-slate-100 shadow-2xs flex items-center justify-center ${
+                        isLowHeight ? 'p-1.5 h-10' : 'p-2 sm:p-2.5 h-12 sm:h-14 lg:h-16'
+                      }`}
+                    >
+                      <img
                         src={logoHospital}
                         alt="Hospital Universitario Departamental de Nariño E.S.E."
                         title="Hospital Universitario Departamental de Nariño E.S.E."
@@ -297,18 +309,6 @@ export const CreditsView: React.FC<CreditsViewProps> = ({
                         src={logoBancoLeche}
                         alt="Banco de Leche Humana - Nariño"
                         title="Banco de Leche Humana - Nariño"
-                        className="max-h-full max-w-full w-auto object-contain select-none"
-                      />
-                    </div>
-                    <div
-                      className={`rounded-xl bg-white border border-slate-100 shadow-2xs flex items-center justify-center ${
-                        isLowHeight ? 'p-1.5 h-10' : 'p-2 sm:p-2.5 h-12 sm:h-14 lg:h-16'
-                      }`}
-                    >
-                      <img
-                        src={logoPromocionSalud}
-                        alt="Promoción de la Salud"
-                        title="Promoción de la Salud"
                         className="max-h-full max-w-full w-auto object-contain select-none"
                       />
                     </div>
